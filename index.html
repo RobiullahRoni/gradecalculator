@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeCalc — Bangladesh Grade Calculator</title>
+    <meta name="description"
+        content="Bangladesh grade calculator for Primary, High School, College, University and Custom grading systems.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ═══════════════ THEMES ═══════════════ */
+        :root,
+        [data-theme="dark"] {
+            --bg: #09090f;
+            --bg2: #111118;
+            --bg3: #18181f;
+            --card: rgba(255, 255, 255, 0.05);
+            --card-s: #14141c;
+            --inp: rgba(255, 255, 255, 0.07);
+            --row: rgba(255, 255, 255, 0.04);
+            --row-h: rgba(255, 255, 255, 0.09);
+            --bdr: rgba(255, 255, 255, 0.10);
+            --bdr-f: #6c63ff;
+            --txt: #f2f2f7;
+            --txt2: #aeaeb2;
+            --txt3: #48484a;
+            --acc: #6c63ff;
+            --acc2: #bf5af2;
+            --acc-rgb: 108, 99, 255;
+            --g1: #3d30cc;
+            --g2: #7b47c2;
+            --g3: #cc2c4c;
+            --danger: #ff453a;
+            --ok: #30d158;
+            --sh: 0 8px 40px rgba(0, 0, 0, .6);
+            --sh-s: 0 2px 14px rgba(0, 0, 0, .4);
+        }
+
+        [data-theme="purple"] {
+            --bg: #0d0818;
+            --bg2: #130e22;
+            --bg3: #1a1430;
+            --card: rgba(180, 100, 255, .07);
+            --card-s: #14102a;
+            --inp: rgba(180, 100, 255, .09);
+            --row: rgba(180, 100, 255, .04);
+            --row-h: rgba(180, 100, 255, .12);
+            --bdr: rgba(180, 100, 255, .18);
+            --bdr-f: #bf5af2;
+            --txt: #f3eeff;
+            --txt2: #c4a8f8;
+            --txt3: #7a5aaa;
+            --acc: #bf5af2;
+            --acc2: #ff375f;
+            --acc-rgb: 191, 90, 242;
+            --g1: #6225c5;
+            --g2: #9848c2;
+            --g3: #cc589f;
+            --danger: #ff453a;
+            --ok: #30d158;
+            --sh: 0 8px 40px rgba(123, 47, 247, .3);
+            --sh-s: 0 2px 14px rgba(123, 47, 247, .2);
+        }
+
+        [data-theme="ocean"] {
+            --bg: #010d18;
+            --bg2: #041424;
+            --bg3: #071c30;
+            --card: rgba(0, 180, 230, .07);
+            --card-s: #041422;
+            --inp: rgba(0, 180, 230, .09);
+            --row: rgba(0, 180, 230, .04);
+            --row-h: rgba(0, 180, 230, .12);
+            --bdr: rgba(0, 180, 230, .16);
+            --bdr-f: #32d2f5;
+            --txt: #e8f8ff;
+            --txt2: #7dd8f5;
+            --txt3: #3a7a9a;
+            --acc: #32d2f5;
+            --acc2: #30d158;
+            --acc-rgb: 50, 210, 245;
+            --g1: #0052a3;
+            --g2: #28a8c4;
+            --g3: #26a746;
+            --danger: #ff453a;
+            --ok: #30d158;
+            --sh: 0 8px 40px rgba(0, 100, 200, .3);
+            --sh-s: 0 2px 14px rgba(0, 100, 200, .2);
+        }
+
+        [data-theme="sunset"] {
+            --bg: #130800;
+            --bg2: #1f0f00;
+            --bg3: #2a1500;
+            --card: rgba(255, 140, 0, .07);
+            --card-s: #1c0e00;
+            --inp: rgba(255, 140, 0, .09);
+            --row: rgba(255, 140, 0, .04);
+            --row-h: rgba(255, 140, 0, .12);
+            --bdr: rgba(255, 140, 0, .18);
+            --bdr-f: #ff9f0a;
+            --txt: #fff8f0;
+            --txt2: #ffbd70;
+            --txt3: #aa6010;
+            --acc: #ff9f0a;
+            --acc2: #ff375f;
+            --acc-rgb: 255, 159, 10;
+            --g1: #a32800;
+            --g2: #cc521a;
+            --g3: #cca300;
+            --danger: #ff453a;
+            --ok: #30d158;
+            --sh: 0 8px 40px rgba(200, 80, 0, .3);
+            --sh-s: 0 2px 14px rgba(200, 80, 0, .2);
+        }
+
+        [data-theme="forest"] {
+            --bg: #020f06;
+            --bg2: #06180a;
+            --bg3: #0a2010;
+            --card: rgba(50, 200, 100, .07);
+            --card-s: #071408;
+            --inp: rgba(50, 200, 100, .09);
+            --row: rgba(50, 200, 100, .04);
+            --row-h: rgba(50, 200, 100, .12);
+            --bdr: rgba(50, 200, 100, .16);
+            --bdr-f: #30d158;
+            --txt: #eeffee;
+            --txt2: #80dd99;
+            --txt3: #307040;
+            --acc: #30d158;
+            --acc2: #34c759;
+            --acc-rgb: 48, 209, 88;
+            --g1: #006026;
+            --g2: #26a746;
+            --g3: #82c062;
+            --danger: #ff453a;
+            --ok: #30d158;
+            --sh: 0 8px 40px rgba(0, 120, 50, .3);
+            --sh-s: 0 2px 14px rgba(0, 120, 50, .2);
+        }
+
+        /* ═══════════════ BASE ═══════════════ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased
+        }
+
+        body {
+            background: #09090f;
+            color: var(--txt);
+            min-height: 100vh;
+            background-image: url('bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            transition: color .4s
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: rgba(6, 6, 14, 0.68);
+            pointer-events: none;
+        }
+
+        .screen,
+        .appbar,
+        .drawer,
+        .drawer-overlay,
+        .tabbar {
+            position: relative;
+            z-index: 1
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(var(--acc-rgb), .35);
+            border-radius: 999px
+        }
+
+        /* ═══════════════ SCREENS ═══════════════ */
+        .screen {
+            display: none;
+            animation: fadeUp .35s cubic-bezier(.16, 1, .3, 1)
+        }
+
+        .screen.active {
+            display: block
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* ═══════════════ LAYOUT ═══════════════ */
+        .wrap {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 24px 16px 70px
+        }
+
+        /* ═══════════════ TOPBAR ═══════════════ */
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .t-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--g1), var(--g2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 4px 14px rgba(var(--acc-rgb), .4);
+            flex-shrink: 0;
+            transition: background .5s
+        }
+
+        .t-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--txt);
+            letter-spacing: -.3px
+        }
+
+        .t-sub {
+            font-size: 11px;
+            color: var(--txt2);
+            font-weight: 500;
+            margin-top: 1px
+        }
+
+        .theme-pill {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--bdr);
+            border-radius: 999px;
+            padding: 4px;
+            transition: background .4s, border-color .4s
+        }
+
+        .tdot {
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform .2s, border-color .2s
+        }
+
+        .tdot:hover {
+            transform: scale(1.15)
+        }
+
+        .tdot.active {
+            border-color: var(--txt);
+            transform: scale(1.1)
+        }
+
+        .tdot[data-t="dark"] {
+            background: radial-gradient(circle, #6c63ff, #0a0a0f)
+        }
+
+        .tdot[data-t="purple"] {
+            background: radial-gradient(circle, #bf5af2, #0d0818)
+        }
+
+        .tdot[data-t="ocean"] {
+            background: radial-gradient(circle, #32d2f5, #010d18)
+        }
+
+        .tdot[data-t="sunset"] {
+            background: radial-gradient(circle, #ff9f0a, #130800)
+        }
+
+        .tdot[data-t="forest"] {
+            background: radial-gradient(circle, #30d158, #020f06)
+        }
+
+        /* ═══════════════ HOME HERO ═══════════════ */
+        .home-hero {
+            background: linear-gradient(135deg, var(--g1) 0%, var(--g2) 60%, var(--g3) 100%);
+            border-radius: 24px;
+            padding: 40px 32px;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--sh);
+            transition: background .5s
+        }
+
+        .home-hero::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 220px;
+            height: 220px;
+            background: rgba(255, 255, 255, .08);
+            border-radius: 50%
+        }
+
+        .home-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -70px;
+            left: -30px;
+            width: 280px;
+            height: 280px;
+            background: rgba(255, 255, 255, .05);
+            border-radius: 50%
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, .15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1
+        }
+
+        .hero-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #30d158;
+            animation: pulse 2s infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .6;
+                transform: scale(.85)
+            }
+        }
+
+        .hero-h1 {
+            font-size: clamp(26px, 5vw, 40px);
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -.8px;
+            line-height: 1.1;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 10px
+        }
+
+        .hero-p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, .75);
+            font-weight: 400;
+            line-height: 1.65;
+            max-width: 480px;
+            position: relative;
+            z-index: 1
+        }
+
+        .hero-bg-txt {
+            position: absolute;
+            right: -10px;
+            bottom: -18px;
+            font-size: 120px;
+            font-weight: 900;
+            color: rgba(255, 255, 255, .06);
+            letter-spacing: -4px;
+            line-height: 1;
+            pointer-events: none;
+            user-select: none
+        }
+
+        /* ═══════════════ LEVEL CARDS ═══════════════ */
+        .level-section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--txt2);
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            margin-bottom: 14px;
+            padding-left: 2px
+        }
+
+        .level-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 14px
+        }
+
+        .level-card {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--bdr);
+            border-radius: 20px;
+            padding: 24px 20px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: transform .2s, box-shadow .2s, border-color .2s, background .4s;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .level-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity .2s;
+            border-radius: 20px
+        }
+
+        .level-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--sh);
+            border-color: var(--bdr-f)
+        }
+
+        .level-card:hover::before {
+            opacity: 1
+        }
+
+        .level-card:active {
+            transform: translateY(-1px) scale(.98)
+        }
+
+        .level-card.wide {
+            grid-column: 1/-1
+        }
+
+        .lc-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .3)
+        }
+
+        .lc-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--txt);
+            letter-spacing: -.3px
+        }
+
+        .lc-sub {
+            font-size: 12px;
+            color: var(--txt2);
+            font-weight: 400;
+            margin-top: 2px
+        }
+
+        .lc-badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            margin-top: 4px
+        }
+
+        .lc-arrow {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 18px;
+            color: var(--txt3);
+            transition: transform .2s, color .2s
+        }
+
+        .level-card:hover .lc-arrow {
+            transform: translate(3px, -3px);
+            color: var(--txt)
+        }
+
+        /* Card accent colours */
+        .c-primary .lc-icon {
+            background: linear-gradient(135deg, #ff9f0a, #ff6622)
+        }
+
+        .c-primary .lc-badge {
+            background: rgba(255, 159, 10, .18);
+            color: #ff9f0a
+        }
+
+        .c-high .lc-icon {
+            background: linear-gradient(135deg, #30d158, #34c759)
+        }
+
+        .c-high .lc-badge {
+            background: rgba(48, 209, 88, .18);
+            color: #30d158
+        }
+
+        .c-college .lc-icon {
+            background: linear-gradient(135deg, #32d2f5, #007aff)
+        }
+
+        .c-college .lc-badge {
+            background: rgba(50, 210, 245, .18);
+            color: #32d2f5
+        }
+
+        .c-uni .lc-icon {
+            background: linear-gradient(135deg, #bf5af2, #7b2ff7)
+        }
+
+        .c-uni .lc-badge {
+            background: rgba(191, 90, 242, .18);
+            color: #bf5af2
+        }
+
+        .c-custom .lc-icon {
+            background: linear-gradient(135deg, var(--g1), var(--g2))
+        }
+
+        .c-custom .lc-badge {
+            background: rgba(var(--acc-rgb), .18);
+            color: var(--acc)
+        }
+
+        @media(max-width:480px) {
+            .level-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        /* ═══════════════ CALC TOPBAR (back button) ═══════════════ */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--card);
+            border: 1px solid var(--bdr);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--txt);
+            cursor: pointer;
+            transition: background .15s, border-color .15s, transform .15s;
+            backdrop-filter: blur(20px);
+            font-family: inherit
+        }
+
+        .back-btn:hover {
+            border-color: var(--bdr-f);
+            color: var(--acc);
+            transform: translateX(-2px)
+        }
+
+        /* ═══════════════ HERO BG IMAGE ═══════════════ */
+        .hero-bg-img {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: url('hero_bg.jpg') center/cover;
+            mix-blend-mode: soft-light;
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        /* ═══════════════ CALC HERO ═══════════════ */
+        .calc-hero {
+            border-radius: 22px;
+            padding: 32px 28px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--sh);
+            transition: background .5s
+        }
+
+        .calc-hero::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 255, 255, .08);
+            border-radius: 50%;
+            z-index: 0
+        }
+
+        .calc-hero .hero-badge {
+            position: relative;
+            z-index: 1
+        }
+
+        .calc-hero-title {
+            font-size: clamp(22px, 4vw, 32px);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -.6px;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 6px
+        }
+
+        .calc-hero-sub {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .72);
+            position: relative;
+            z-index: 1
+        }
+
+        /* ═══════════════ IOS CARD ═══════════════ */
+        .ios-card {
+            background: var(--card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--bdr);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            box-shadow: var(--sh-s);
+            transition: background .4s, border-color .4s
+        }
+
+        .ios-card-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px 14px;
+            border-bottom: 1px solid var(--bdr)
+        }
+
+        .ios-lbl {
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .ios-ico {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background .5s
+        }
+
+        .ios-t {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--txt);
+            letter-spacing: -.2px
+        }
+
+        .ios-d {
+            font-size: 11px;
+            color: var(--txt2);
+            margin-top: 2px
+        }
+
+        /* Modern Grid Inputs (Student Info) */
+        .student-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            padding: 18px 20px;
+        }
+
+        .modern-inp-grp {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .modern-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--txt3);
+            text-transform: uppercase;
+            letter-spacing: .6px;
+        }
+
+        .modern-inp {
+            background: var(--inp);
+            border: 1px solid var(--bdr);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--txt);
+            font-family: inherit;
+            outline: none;
+            transition: border-color .3s, box-shadow .3s, background .4s;
+        }
+
+        .modern-inp::placeholder {
+            color: var(--txt3);
+            font-weight: 500;
+        }
+
+        .modern-inp:focus {
+            border-color: var(--bdr-f);
+            box-shadow: 0 0 0 3px rgba(var(--acc-rgb), .2);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        @media(max-width:520px) {
+            .student-info-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 16px;
+            }
+        }
+
+        /* Subject columns */
+        .subj-hdr {
+            display: grid;
+            gap: 10px;
+            padding: 10px 20px 8px;
+            border-bottom: 1px solid var(--bdr)
+        }
+
+        .col-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--txt3);
+            text-transform: uppercase;
+            letter-spacing: .5px
+        }
+
+        .col-c {
+            text-align: center
+        }
+
+        /* Subject rows — dynamic grid set via JS */
+        .subj-row {
+            display: grid;
+            gap: 10px;
+            padding: 11px 20px;
+            border-bottom: 1px solid var(--bdr);
+            align-items: center;
+            background: transparent;
+            transition: background .15s;
+            animation: slideIn .22s cubic-bezier(.34, 1.56, .64, 1)
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        .subj-row:last-child {
+            border-bottom: none
+        }
+
+        .subj-row:hover {
+            background: var(--row-h)
+        }
+
+        .sn-inp {
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--txt);
+            font-family: inherit;
+            width: 100%
+        }
+
+        .sn-inp::placeholder {
+            color: var(--txt3)
+        }
+
+        .sn-num {
+            background: var(--inp);
+            border: 1px solid var(--bdr);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--txt);
+            font-family: inherit;
+            text-align: center;
+            width: 100%;
+            padding: 7px 4px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s, background .4s
+        }
+
+        .sn-num:focus {
+            border-color: var(--bdr-f);
+            box-shadow: 0 0 0 3px rgba(var(--acc-rgb), .2)
+        }
+
+        .rm-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--danger);
+            font-size: 18px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .15s, transform .15s
+        }
+
+        .rm-btn:hover {
+            background: rgba(255, 69, 58, .12);
+            transform: scale(1.1)
+        }
+
+        /* Credit col (university) */
+        .cr-inp {
+            background: var(--inp);
+            border: 1px solid var(--bdr);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--acc);
+            font-family: inherit;
+            text-align: center;
+            width: 100%;
+            padding: 7px 4px;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s, background .4s
+        }
+
+        .cr-inp:focus {
+            border-color: var(--bdr-f);
+            box-shadow: 0 0 0 3px rgba(var(--acc-rgb), .2)
+        }
+
+        /* Empty state */
+        .empty {
+            text-align: center;
+            padding: 32px 20px;
+            color: var(--txt3);
+            font-size: 13px
+        }
+
+        .empty span {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 8px
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            border-radius: 999px;
+            transition: transform .15s, filter .15s, box-shadow .3s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1)
+        }
+
+        .btn:active {
+            transform: scale(.97);
+            filter: brightness(.95)
+        }
+
+        .btn-p {
+            background: linear-gradient(135deg, var(--g1), var(--g2));
+            color: #fff;
+            padding: 9px 18px;
+            font-size: 13px;
+            box-shadow: 0 4px 16px rgba(var(--acc-rgb), .35);
+            transition: background .5s, box-shadow .3s, transform .15s, filter .15s
+        }
+
+        .btn-g {
+            background: var(--card);
+            border: 1px solid var(--bdr);
+            color: var(--txt);
+            padding: 9px 16px;
+            font-size: 13px;
+            backdrop-filter: blur(20px)
+        }
+
+        .btn-g:hover {
+            border-color: var(--bdr-f);
+            color: var(--acc)
+        }
+
+        .btn-calc {
+            width: 100%;
+            background: linear-gradient(135deg, var(--g1) 0%, var(--g2) 60%, var(--g3) 100%);
+            color: #fff;
+            padding: 18px 24px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px rgba(var(--acc-rgb), .4);
+            letter-spacing: -.2px;
+            transition: background .5s, box-shadow .3s, transform .15s, filter .15s
+        }
+
+        /* Hint */
+        .hint {
+            font-size: 12px;
+            color: var(--txt3);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0 4px 12px
+        }
+
+        /* ═══════════════ CUSTOM GRADE SYSTEM ═══════════════ */
+        .custom-scale-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            border-bottom: 1px solid var(--bdr)
+        }
+
+        .custom-scale-row:last-child {
+            border-bottom: none
+        }
+
+        .cs-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--txt);
+            min-width: 80px
+        }
+
+        .cs-range {
+            font-size: 12px;
+            color: var(--txt2);
+            flex: 1
+        }
+
+        .cs-num {
+            background: var(--inp);
+            border: 1px solid var(--bdr);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--txt);
+            font-family: inherit;
+            text-align: center;
+            width: 60px;
+            padding: 6px 4px;
+            outline: none;
+            transition: border-color .2s, background .4s
+        }
+
+        .cs-num:focus {
+            border-color: var(--bdr-f)
+        }
+
+        /* ═══════════════ RESULTS ═══════════════ */
+        #resultsSection {
+            display: none
+        }
+
+        #resultsSection.show {
+            display: block;
+            animation: fadeUp .4s cubic-bezier(.16, 1, .3, 1)
+        }
+
+        .res-hero {
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 14px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--sh);
+            transition: background .5s
+        }
+
+        .res-meta {
+            font-size: 11px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, .65);
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-bottom: 10px
+        }
+
+        .res-status {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 20px;
+            letter-spacing: -.5px
+        }
+
+        .res-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px
+        }
+
+        .res-box {
+            background: rgba(255, 255, 255, .12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center
+        }
+
+        .res-lbl {
+            font-size: 10px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, .62);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 6px
+        }
+
+        .res-val {
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -.5px;
+            line-height: 1
+        }
+
+        /* Breakdown table */
+        .btable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px
+        }
+
+        .btable thead th {
+            padding: 10px 16px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--txt3);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            border-bottom: 1px solid var(--bdr);
+            background: var(--row)
+        }
+
+        .btable tbody tr {
+            border-bottom: 1px solid var(--bdr);
+            transition: background .12s
+        }
+
+        .btable tbody tr:last-child {
+            border-bottom: none
+        }
+
+        .btable tbody tr:hover {
+            background: var(--row-h)
+        }
+
+        .btable td {
+            padding: 12px 16px;
+            color: var(--txt);
+            vertical-align: middle
+        }
+
+        .gbadge {
+            display: inline-block;
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .2px
+        }
+
+        /* Grade scale grid */
+        .gscale {
+            display: grid;
+            gap: 8px;
+            padding: 16px 20px
+        }
+
+        .gsi {
+            background: var(--row);
+            border: 1px solid var(--bdr);
+            border-radius: 12px;
+            padding: 12px 6px;
+            text-align: center;
+            transition: background .4s, border-color .4s
+        }
+
+        .gsi-l {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 4px
+        }
+
+        .gsi-r {
+            font-size: 10px;
+            color: var(--txt2);
+            margin-bottom: 2px
+        }
+
+        .gsi-g {
+            font-size: 10px;
+            color: var(--txt3);
+            font-weight: 600
+        }
+
+        /* ═══════════════ UTILITY ═══════════════ */
+        @media(max-width:520px) {
+            .wrap {
+                padding: 14px 12px 100px
+            }
+
+            .home-hero {
+                padding: 28px 20px
+            }
+
+            .hero-h1 {
+                font-size: 24px
+            }
+
+            .res-stats {
+                gap: 7px
+            }
+
+            .res-val {
+                font-size: 18px
+            }
+        }
+
+        /* ═══════════════ BOTTOM TAB BAR ═══════════════ */
+        .tabbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: rgba(10, 10, 20, 0.82);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-top: 1px solid rgba(255, 255, 255, 0.10);
+            display: flex;
+            align-items: stretch;
+            padding: 0 4px env(safe-area-inset-bottom, 0);
+            box-shadow: 0 -4px 30px rgba(0, 0, 0, .5);
+            transition: background .4s;
+        }
+
+        [data-theme="purple"] .tabbar {
+            background: rgba(13, 8, 24, 0.85)
+        }
+
+        [data-theme="ocean"] .tabbar {
+            background: rgba(1, 13, 24, 0.85)
+        }
+
+        [data-theme="sunset"] .tabbar {
+            background: rgba(19, 8, 0, 0.85)
+        }
+
+        [data-theme="forest"] .tabbar {
+            background: rgba(2, 15, 6, 0.85)
+        }
+
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 10px 4px 12px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            transition: transform .15s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .tab-item:hover {
+            transform: translateY(-2px)
+        }
+
+        .tab-item:active {
+            transform: scale(.93)
+        }
+
+        .tab-ico {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            background: transparent;
+            transition: background .25s, transform .25s, box-shadow .25s;
+        }
+
+        .tab-item.active .tab-ico {
+            background: linear-gradient(135deg, var(--g1), var(--g2));
+            box-shadow: 0 4px 14px rgba(var(--acc-rgb), .45);
+            transform: scale(1.12) translateY(-2px);
+        }
+
+        .tab-lbl {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--txt3);
+            letter-spacing: .2px;
+            transition: color .25s;
+        }
+
+        .tab-item.active .tab-lbl {
+            color: var(--acc)
+        }
+
+        .tab-sep {
+            width: 1px;
+            background: rgba(255, 255, 255, .07);
+            margin: 10px 0;
+            flex-shrink: 0;
+        }
+
+        /* extra padding so content clears appbar only */
+        .wrap {
+            padding-bottom: 40px;
+            padding-top: 72px
+        }
+
+        /* ═══════════════ DRAWER ═══════════════ */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1100;
+            background: rgba(0, 0, 0, 0);
+            pointer-events: none;
+            transition: background .3s;
+        }
+
+        .drawer-overlay.open {
+            background: rgba(0, 0, 0, 0.55);
+            pointer-events: all;
+            backdrop-filter: blur(4px);
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 1101;
+            width: 300px;
+            max-width: 85vw;
+            background: var(--bg2);
+            border-right: 1px solid var(--bdr);
+            display: flex;
+            flex-direction: column;
+            transform: translateX(-100%);
+            transition: transform .32s cubic-bezier(.4, 0, .2, 1);
+            box-shadow: 4px 0 40px rgba(0, 0, 0, .6);
+        }
+
+        .drawer.open {
+            transform: translateX(0)
+        }
+
+        /* Drawer header */
+        .drawer-hdr {
+            padding: 52px 22px 20px;
+            background: linear-gradient(135deg, var(--g1), var(--g2));
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+            transition: background .5s;
+        }
+
+        .drawer-hdr::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        .drawer-app-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .drawer-app-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -.4px;
+            position: relative;
+            z-index: 1
+        }
+
+        .drawer-app-sub {
+            font-size: 12px;
+            color: rgba(255, 255, 255, .7);
+            margin-top: 2px;
+            position: relative;
+            z-index: 1
+        }
+
+        .drawer-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 2;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .15s;
+            font-family: inherit;
+        }
+
+        .drawer-close:hover {
+            background: rgba(255, 255, 255, 0.35)
+        }
+
+        /* Drawer nav */
+        .drawer-nav {
+            flex: 1;
+            padding: 12px 0;
+            overflow-y: auto
+        }
+
+        .drawer-section-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--txt3);
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            padding: 14px 22px 6px;
+        }
+
+        .drawer-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 22px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+            transition: background .15s;
+            position: relative;
+        }
+
+        .drawer-item:hover {
+            background: var(--row-h)
+        }
+
+        .drawer-item.active {
+            background: rgba(var(--acc-rgb), .12)
+        }
+
+        .drawer-item.active .di-lbl {
+            color: var(--acc);
+            font-weight: 700
+        }
+
+        .drawer-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 6px;
+            bottom: 6px;
+            width: 3px;
+            border-radius: 0 3px 3px 0;
+            background: var(--acc);
+        }
+
+        .di-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .di-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px
+        }
+
+        .di-lbl {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--txt);
+            transition: color .2s
+        }
+
+        .di-sub {
+            font-size: 11px;
+            color: var(--txt3)
+        }
+
+        .di-badge {
+            margin-left: auto;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(var(--acc-rgb), .15);
+            color: var(--acc);
+            flex-shrink: 0;
+        }
+
+        /* Drawer footer (themes) */
+        .drawer-footer {
+            border-top: 1px solid var(--bdr);
+            padding: 16px 22px 24px;
+            flex-shrink: 0;
+        }
+
+        .drawer-footer-lbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--txt3);
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            margin-bottom: 12px;
+        }
+
+        .drawer-theme-row {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .dth-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: transform .2s, border-color .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dth-dot:hover {
+            transform: scale(1.12)
+        }
+
+        .dth-dot.active {
+            border-color: var(--txt);
+            transform: scale(1.08)
+        }
+
+        .dth-dot[data-t="dark"] {
+            background: radial-gradient(circle, #6c63ff, #0a0a0f)
+        }
+
+        .dth-dot[data-t="purple"] {
+            background: radial-gradient(circle, #bf5af2, #0d0818)
+        }
+
+        .dth-dot[data-t="ocean"] {
+            background: radial-gradient(circle, #32d2f5, #010d18)
+        }
+
+        .dth-dot[data-t="sunset"] {
+            background: radial-gradient(circle, #ff9f0a, #130800)
+        }
+
+        .dth-dot[data-t="forest"] {
+            background: radial-gradient(circle, #30d158, #020f06)
+        }
+
+        /* Hamburger button */
+        .ham-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--card);
+            border: 1px solid var(--bdr);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: background .15s, border-color .15s;
+            flex-shrink: 0;
+        }
+
+        .ham-btn:hover {
+            background: var(--row-h);
+            border-color: var(--acc)
+        }
+
+        .ham-line {
+            width: 18px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--txt);
+            transition: background .2s;
+        }
+
+        /* ═══════════════ APPBAR ═══════════════ */
+        .appbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 998;
+            height: 62px;
+            background: rgba(10, 10, 20, 0.80);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, .4);
+            transition: background .4s;
+        }
+
+        [data-theme="purple"] .appbar {
+            background: rgba(13, 8, 24, 0.85)
+        }
+
+        [data-theme="ocean"] .appbar {
+            background: rgba(1, 13, 24, 0.85)
+        }
+
+        [data-theme="sunset"] .appbar {
+            background: rgba(19, 8, 0, 0.85)
+        }
+
+        [data-theme="forest"] .appbar {
+            background: rgba(2, 15, 6, 0.85)
+        }
+
+        .appbar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1
+        }
+
+        .appbar-center {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            pointer-events: none
+        }
+
+        .appbar-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--txt);
+            letter-spacing: -.3px;
+            white-space: nowrap
+        }
+
+        .appbar-sub {
+            font-size: 10px;
+            color: var(--txt2);
+            font-weight: 500;
+            margin-top: 1px
+        }
+
+        .appbar-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex: 1
+        }
+
+        /* App icon in appbar */
+        .ab-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--g1), var(--g2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: 0 3px 10px rgba(var(--acc-rgb), .4);
+            transition: background .5s;
+            flex-shrink: 0
+        }
+
+        /* Back button in appbar */
+        .ab-back {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--acc);
+            font-size: 15px;
+            font-weight: 600;
+            font-family: inherit;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background .15s, color .15s
+        }
+
+        .ab-back:hover {
+            background: rgba(var(--acc-rgb), .12)
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════════ GLOBAL APPBAR ═══════════════════ -->
+    <div class="appbar" id="appbar">
+        <!-- Left: hamburger -->
+        <div class="appbar-left" id="abLeft">
+            <button class="ham-btn" onclick="openDrawer()" aria-label="Open menu">
+                <div class="ham-line"></div>
+                <div class="ham-line"></div>
+                <div class="ham-line"></div>
+            </button>
+        </div>
+        <!-- Center: page title -->
+        <div class="appbar-center" id="abCenter">
+            <div class="appbar-title">GradeCalc</div>
+            <div class="appbar-sub">Bangladesh Grading System</div>
+        </div>
+        <!-- Right: theme spacer for flex -->
+        <div class="appbar-right"></div>
+    </div>
+
+    <!-- ══════════════════════════════════
+     SCREEN 1 — HOME
+══════════════════════════════════ -->
+    <div id="screenHome" class="screen active">
+        <div class="wrap">
+
+
+            <!-- Hero -->
+            <div class="home-hero">
+                <div class="hero-bg-img"></div>
+                <div class="hero-badge"><span class="hero-dot"></span>Dart Engine v2.5 · Active</div>
+                <div class="hero-h1">Bangladesh<br>Grade Calculator</div>
+                <div class="hero-p">Select your education level to calculate GPA and letter grades using the official
+                    Bangladesh grading system.</div>
+                <div class="hero-bg-txt">BD</div>
+            </div>
+
+            <!-- Level selection -->
+            <div class="level-section-title">Choose Education Level</div>
+            <div class="level-grid">
+
+                <!-- Primary -->
+                <div class="level-card c-primary" onclick="openCalc('primary')">
+                    <div class="lc-icon">🎒</div>
+                    <div>
+                        <div class="lc-name">Primary School</div>
+                        <div class="lc-sub">Class 1 – 5</div>
+                        <div class="lc-badge">5.0 GPA Scale</div>
+                    </div>
+                    <div class="lc-arrow">↗</div>
+                </div>
+
+                <!-- High School -->
+                <div class="level-card c-high" onclick="openCalc('high')">
+                    <div class="lc-icon">📚</div>
+                    <div>
+                        <div class="lc-name">High School</div>
+                        <div class="lc-sub">Class 6 – 10 (SSC)</div>
+                        <div class="lc-badge">5.0 GPA Scale</div>
+                    </div>
+                    <div class="lc-arrow">↗</div>
+                </div>
+
+                <!-- College -->
+                <div class="level-card c-college" onclick="openCalc('college')">
+                    <div class="lc-icon">🏫</div>
+                    <div>
+                        <div class="lc-name">College</div>
+                        <div class="lc-sub">Class 11 – 12 (HSC)</div>
+                        <div class="lc-badge">5.0 GPA Scale</div>
+                    </div>
+                    <div class="lc-arrow">↗</div>
+                </div>
+
+                <!-- University -->
+                <div class="level-card c-uni" onclick="openCalc('university')">
+                    <div class="lc-icon">🏛️</div>
+                    <div>
+                        <div class="lc-name">University</div>
+                        <div class="lc-sub">Undergrad / Masters</div>
+                        <div class="lc-badge">CGPA 4.0 Scale</div>
+                    </div>
+                    <div class="lc-arrow">↗</div>
+                </div>
+
+                <!-- Custom -->
+                <div class="level-card c-custom wide" onclick="openCalc('custom')">
+                    <div style="display:flex;align-items:center;gap:14px">
+                        <div class="lc-icon">⚙️</div>
+                        <div>
+                            <div class="lc-name">Custom</div>
+                            <div class="lc-sub">Set your own subjects, full marks and grading scale</div>
+                            <div class="lc-badge">Fully Customizable</div>
+                        </div>
+                    </div>
+                    <div class="lc-arrow">↗</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════
+     SCREEN 2 — CALCULATOR
+══════════════════════════════════ -->
+    <div id="screenCalc" class="screen">
+        <div class="wrap">
+
+
+            <!-- Calc Hero (colour changes per level) -->
+            <div class="calc-hero" id="calcHero">
+                <div class="hero-bg-img"></div>
+                <div class="hero-badge"><span class="hero-dot"></span><span id="calcBadge">SSC · 5.0 Scale</span></div>
+                <div class="calc-hero-title" id="calcTitle">High School Grade Calculator</div>
+                <div class="calc-hero-sub" id="calcSub">Bangladesh SSC grading — enter marks below</div>
+            </div>
+
+            <!-- Custom grading scale (only for custom mode) -->
+            <div class="ios-card" id="customScaleCard" style="display:none">
+                <div class="ios-card-hdr">
+                    <div class="ios-lbl">
+                        <div class="ios-ico" style="background:linear-gradient(135deg,var(--g1),var(--g2))">⚖️</div>
+                        <div>
+                            <div class="ios-t">Grading Scale (Edit Thresholds)</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="customScaleBody"></div>
+            </div>
+
+            <!-- Student Info -->
+            <div class="ios-card">
+                <div class="ios-card-hdr">
+                    <div class="ios-lbl">
+                        <div class="ios-ico" id="calcIco" style="background:linear-gradient(135deg,#30d158,#34c759)">👤
+                        </div>
+                        <div>
+                            <div class="ios-t">Student Information</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="student-info-grid">
+                    <div class="modern-inp-grp">
+                        <label class="modern-lbl">Student Name</label>
+                        <input class="modern-inp" id="sName" type="text" placeholder="e.g. Tanvir Ahmed">
+                    </div>
+                    <div class="modern-inp-grp">
+                        <label class="modern-lbl">Roll / ID Number</label>
+                        <input class="modern-inp" id="sRoll" type="text" placeholder="e.g. 104521">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subjects -->
+            <div class="ios-card">
+                <div class="ios-card-hdr">
+                    <div class="ios-lbl">
+                        <div class="ios-ico" style="background:linear-gradient(135deg,var(--g1),var(--g2))">📋</div>
+                        <div>
+                            <div class="ios-t">Subjects & Marks</div>
+                            <div class="ios-d" id="subjDesc">Enter obtained marks and full marks</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:8px">
+                        <button class="btn btn-g" id="presetBtn" onclick="loadPreset()">🗂 Preset</button>
+                        <button class="btn btn-p" onclick="addSubject()">+ Add</button>
+                    </div>
+                </div>
+                <!-- Column headers (dynamic) -->
+                <div class="subj-hdr" id="subjHdr"></div>
+                <!-- Subject list -->
+                <div id="subjList"></div>
+            </div>
+
+            <!-- Calculate -->
+            <div class="ios-card" style="padding:16px">
+                <div class="hint">ℹ️ <span id="hintText">Grades based on percentage ranges</span></div>
+                <button class="btn btn-calc" onclick="calculateGrades()">🧮 Calculate Grades</button>
+            </div>
+
+            <!-- Results -->
+            <div id="resultsSection">
+                <div class="res-hero" id="resHero">
+                    <div class="res-meta" id="resMeta">Student · Roll</div>
+                    <div class="res-status" id="resStatus">✅ Passed!</div>
+                    <div class="res-stats">
+                        <div class="res-box">
+                            <div class="res-lbl">Total Marks</div>
+                            <div class="res-val" id="rTotal">—</div>
+                        </div>
+                        <div class="res-box">
+                            <div class="res-lbl" id="rGpaLbl">Final GPA</div>
+                            <div class="res-val" id="rGpa">—</div>
+                        </div>
+                        <div class="res-box">
+                            <div class="res-lbl">Grade</div>
+                            <div class="res-val" id="rGrade">—</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ios-card">
+                    <div class="ios-card-hdr">
+                        <div class="ios-lbl">
+                            <div class="ios-ico" style="background:linear-gradient(135deg,var(--g1),var(--g2))">📊</div>
+                            <div>
+                                <div class="ios-t">Subject Breakdown</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="overflow-x:auto">
+                        <table class="btable">
+                            <thead id="breakHd"></thead>
+                            <tbody id="breakBd"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade scale reference -->
+            <div class="ios-card">
+                <div class="ios-card-hdr">
+                    <div class="ios-lbl">
+                        <div class="ios-ico" style="background:linear-gradient(135deg,var(--g1),var(--g2))">📐</div>
+                        <div>
+                            <div class="ios-t" id="scaleTitle">Grading Scale Reference</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gscale" id="gradeScaleGrid"></div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ═══════════════════════ SCRIPT ═══════════════════════ -->
+    <script>
+        /* ── THEME ── */
+        function setTheme(id) {
+            document.documentElement.setAttribute('data-theme', id);
+            localStorage.setItem('gc_theme', id);
+            document.querySelectorAll('.tdot, .dth-dot').forEach(d => d.classList.toggle('active', d.dataset.t === id));
+        }
+        (() => { setTheme(localStorage.getItem('gc_theme') || 'dark') })();
+
+        /* ── LEVEL CONFIGS ── */
+        const LEVELS = {
+            primary: {
+                name: 'Primary School', sub: 'Class 1–5', badge: 'Primary · 5.0 GPA',
+                emoji: '🎒', system: 'bd5',
+                heroGrad: ['#ff9f0a', '#ff6622', '#ffcc00'],
+                icoGrad: '#ff9f0a,#ff6622',
+                hint: 'Grades based on percentage: A+ ≥80%, D ≥33%, F <33%',
+                subjDesc: 'Enter marks and full marks for each subject',
+                hasCredits: false,
+                preset: [
+                    { n: 'Bangla', m: 82, f: 100 }, { n: 'English', m: 75, f: 100 },
+                    { n: 'Mathematics', m: 85, f: 100 }, { n: 'Science', m: 78, f: 100 },
+                    { n: 'Bangladesh & Bisho Porichoy', m: 70, f: 100 },
+                    { n: 'Dhormoshikkha', m: 90, f: 100 }, { n: 'ICT', m: 45, f: 50 },
+                ]
+            },
+            high: {
+                name: 'High School', sub: 'Class 6–10 (SSC)', badge: 'SSC · 5.0 GPA',
+                emoji: '📚', system: 'bd5',
+                heroGrad: ['#007830', '#30d158', '#a3f07a'],
+                icoGrad: '#30d158,#34c759',
+                hint: 'Grades based on percentage: A+ ≥80%, D ≥33%, F <33%',
+                subjDesc: 'Enter obtained marks and full marks per subject',
+                hasCredits: false,
+                preset: [
+                    { n: 'Bangla 1st Paper', m: 82, f: 100 }, { n: 'Bangla 2nd Paper', m: 78, f: 100 },
+                    { n: 'English 1st Paper', m: 38, f: 50 }, { n: 'English 2nd Paper', m: 42, f: 50 },
+                    { n: 'Mathematics', m: 88, f: 100 }, { n: 'Science', m: 92, f: 100 },
+                    { n: 'Bangladesh & Global Studies', m: 85, f: 100 },
+                    { n: 'Religion & Moral Education', m: 45, f: 50 },
+                    { n: 'Information & Communication Tech', m: 48, f: 50 },
+                ]
+            },
+            college: {
+                name: 'College (HSC)', sub: 'Class 11–12 (HSC)', badge: 'HSC · 5.0 GPA',
+                emoji: '🏫', system: 'bd5',
+                heroGrad: ['#0066cc', '#32d2f5', '#30d158'],
+                icoGrad: '#32d2f5,#007aff',
+                hint: 'HSC: Grades based on percentage, 5.0 GPA scale',
+                subjDesc: 'Enter HSC subject marks and full marks',
+                hasCredits: false,
+                preset: [
+                    { n: 'Bangla 1st Paper', m: 72, f: 100 }, { n: 'Bangla 2nd Paper', m: 68, f: 100 },
+                    { n: 'English 1st Paper', m: 62, f: 100 }, { n: 'English 2nd Paper', m: 58, f: 100 },
+                    { n: 'Physics 1st Paper', m: 55, f: 75 }, { n: 'Physics 2nd Paper', m: 40, f: 25 },
+                    { n: 'Chemistry 1st Paper', m: 58, f: 75 }, { n: 'Chemistry 2nd Paper', m: 22, f: 25 },
+                    { n: 'Mathematics', m: 72, f: 100 }, { n: 'ICT', m: 55, f: 75 },
+                ]
+            },
+            university: {
+                name: 'University', sub: 'Undergrad / Masters', badge: 'University · CGPA 4.0',
+                emoji: '🏛️', system: 'uni4',
+                heroGrad: ['#7b2ff7', '#bf5af2', '#ff6ec7'],
+                icoGrad: '#bf5af2,#7b2ff7',
+                hint: 'CGPA = Σ(GradePoint × Credits) ÷ ΣCredits  (4.0 scale)',
+                subjDesc: 'Enter marks, full marks and credit hours per course',
+                hasCredits: true,
+                preset: [
+                    { n: 'Calculus', m: 72, f: 100, c: 3 }, { n: 'Linear Algebra', m: 65, f: 100, c: 3 },
+                    { n: 'Physics', m: 58, f: 100, c: 3 }, { n: 'Chemistry', m: 70, f: 100, c: 2 },
+                    { n: 'Programming Fundamentals', m: 80, f: 100, c: 3 },
+                    { n: 'Digital Logic Design', m: 74, f: 100, c: 3 },
+                    { n: 'English for Academic Purposes', m: 62, f: 100, c: 2 },
+                ]
+            },
+            custom: {
+                name: 'Custom Calculator', sub: 'Fully customizable', badge: 'Custom · Your Scale',
+                emoji: '⚙️', system: 'custom',
+                heroGrad: ['#4a3aff', '#9b59f5', '#ff375f'],
+                icoGrad: 'var(--g1),var(--g2)',
+                hint: 'Edit thresholds above and enter your subject marks',
+                subjDesc: 'Enter your own subjects and marks',
+                hasCredits: false,
+                preset: [{ n: 'Subject 1', m: 70, f: 100 }, { n: 'Subject 2', m: 55, f: 100 }]
+            }
+        };
+
+        /* Custom scale defaults */
+        let customScale = [
+            { grade: 'A+', gp: 4.0, minPct: 80 },
+            { grade: 'A', gp: 3.7, minPct: 75 },
+            { grade: 'A-', gp: 3.3, minPct: 70 },
+            { grade: 'B+', gp: 3.0, minPct: 65 },
+            { grade: 'B', gp: 2.7, minPct: 60 },
+            { grade: 'B-', gp: 2.3, minPct: 55 },
+            { grade: 'C+', gp: 2.0, minPct: 50 },
+            { grade: 'C', gp: 1.7, minPct: 45 },
+            { grade: 'D', gp: 1.0, minPct: 40 },
+            { grade: 'F', gp: 0.0, minPct: 0 },
+        ];
+
+        /* BD 5.0 scale */
+        const BD5 = [
+            { grade: 'A+', gp: 5.0, minPct: 80 },
+            { grade: 'A', gp: 4.0, minPct: 70 },
+            { grade: 'A-', gp: 3.5, minPct: 60 },
+            { grade: 'B', gp: 3.0, minPct: 50 },
+            { grade: 'C', gp: 2.0, minPct: 40 },
+            { grade: 'D', gp: 1.0, minPct: 33 },
+            { grade: 'F', gp: 0.0, minPct: 0 },
+        ];
+
+        /* University 4.0 scale */
+        const UNI4 = [
+            { grade: 'A+', gp: 4.00, minPct: 80 },
+            { grade: 'A', gp: 3.75, minPct: 75 },
+            { grade: 'A-', gp: 3.50, minPct: 70 },
+            { grade: 'B+', gp: 3.25, minPct: 65 },
+            { grade: 'B', gp: 3.00, minPct: 60 },
+            { grade: 'B-', gp: 2.75, minPct: 55 },
+            { grade: 'C+', gp: 2.50, minPct: 50 },
+            { grade: 'C', gp: 2.25, minPct: 45 },
+            { grade: 'D', gp: 2.00, minPct: 40 },
+            { grade: 'F', gp: 0.00, minPct: 0 },
+        ];
+
+        const GRADE_COLORS = {
+            'A+': { bg: 'rgba(48,209,88,.18)', c: '#30d158' },
+            'A': { bg: 'rgba(52,199,89,.18)', c: '#34c759' },
+            'A-': { bg: 'rgba(50,210,245,.18)', c: '#32d2f5' },
+            'B+': { bg: 'rgba(0,150,255,.18)', c: '#0096ff' },
+            'B': { bg: 'rgba(0,122,255,.18)', c: '#007aff' },
+            'B-': { bg: 'rgba(50,130,255,.18)', c: '#3282ff' },
+            'C+': { bg: 'rgba(255,200,10,.18)', c: '#ffc80a' },
+            'C': { bg: 'rgba(255,159,10,.18)', c: '#ff9f0a' },
+            'C-': { bg: 'rgba(255,140,0,.18)', c: '#ff8c00' },
+            'D': { bg: 'rgba(255,102,34,.18)', c: '#ff6622' },
+            'F': { bg: 'rgba(255,69,58,.18)', c: '#ff453a' },
+        };
+
+        let currentLevel = null;
+        let subjects = [];
+
+        /* ── NAVIGATION ── */
+        /* ── ACTIVE TAB ── */
+        function setActiveTab(id) {
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+            const el = document.getElementById('tab-' + id);
+            if (el) el.classList.add('active');
+        }
+
+        /* ── APPBAR UPDATER ── */
+        function updateAppBar(mode, cfg) {
+            const left = document.getElementById('abLeft');
+            const center = document.getElementById('abCenter');
+            if (mode === 'home') {
+                left.innerHTML = `
+            <button class="ham-btn" onclick="openDrawer()" aria-label="Open menu">
+                <div class="ham-line"></div>
+                <div class="ham-line"></div>
+                <div class="ham-line"></div>
+            </button>`;
+                center.innerHTML = `
+      <div class="appbar-title">GradeCalc</div>
+      <div class="appbar-sub">Bangladesh Grading System</div>`;
+            } else {
+                left.innerHTML = `
+            <button class="ab-back" onclick="goHome()">
+                <span style="font-size:22px;line-height:0.8;margin-top:-3px">‹</span> Back
+            </button>`;
+                center.innerHTML = `
+      <div class="appbar-title">${cfg.emoji} ${cfg.name}</div>
+      <div class="appbar-sub">${cfg.sub}</div>`;
+            }
+        }
+
+        function goHome() {
+            document.getElementById('screenCalc').classList.remove('active');
+            document.getElementById('screenHome').classList.add('active');
+            document.getElementById('resultsSection').className = '';
+            setActiveTab('home');
+            setDrawerActive('home');
+            updateAppBar('home');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openCalc(level) {
+            currentLevel = level;
+            const cfg = LEVELS[level];
+            subjects = JSON.parse(JSON.stringify(cfg.preset));
+            setActiveTab(level);
+            setDrawerActive(level);
+            updateAppBar('calc', cfg);
+
+            /* Switch screen */
+            document.getElementById('screenHome').classList.remove('active');
+            document.getElementById('screenCalc').classList.add('active');
+            document.getElementById('resultsSection').className = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            /* Hero */
+            const hero = document.getElementById('calcHero');
+            hero.style.background = `linear-gradient(135deg,${cfg.heroGrad[0]} 0%,${cfg.heroGrad[1]} 60%,${cfg.heroGrad[2]} 100%)`;
+            document.getElementById('calcBadge').textContent = cfg.badge;
+            document.getElementById('calcTitle').textContent = cfg.name + ' Grade Calculator';
+            document.getElementById('calcSub').textContent = cfg.sub;
+            document.getElementById('calcIco').style.background = `linear-gradient(135deg,${cfg.icoGrad})`;
+
+            /* Also tint result hero same */
+            document.getElementById('resHero').style.background = `linear-gradient(135deg,${cfg.heroGrad[0]} 0%,${cfg.heroGrad[1]} 60%,${cfg.heroGrad[2]} 100%)`;
+
+            /* Texts */
+            document.getElementById('subjDesc').textContent = cfg.subjDesc;
+            document.getElementById('hintText').textContent = cfg.hint;
+            document.getElementById('rGpaLbl').textContent = level === 'university' ? 'CGPA' : 'Final GPA';
+
+            /* Custom scale card */
+            const csc = document.getElementById('customScaleCard');
+            csc.style.display = level === 'custom' ? '' : 'none';
+            if (level === 'custom') renderCustomScale();
+
+            /* Preset button — hide for custom */
+            document.getElementById('presetBtn').style.display = level === 'custom' ? 'none' : '';
+
+            /* Column headers */
+            renderHeaders();
+            /* Grade scale ref */
+            renderScaleRef();
+            /* Subjects */
+            render();
+        }
+
+        /* ── COLUMN HEADERS ── */
+        function colTemplate() {
+            const uni = currentLevel === 'university';
+            if (uni) return '1fr 72px 72px 60px 34px';
+            return '1fr 80px 80px 34px';
+        }
+        function renderHeaders() {
+            const uni = currentLevel === 'university';
+            const hdr = document.getElementById('subjHdr');
+            hdr.style.gridTemplateColumns = colTemplate();
+            hdr.innerHTML = `
+    <div class="col-lbl">Subject Name</div>
+    <div class="col-lbl col-c">Obtained</div>
+    <div class="col-lbl col-c">Full Marks</div>
+    ${uni ? '<div class="col-lbl col-c">Credits</div>' : ''}
+    <div class="col-lbl"></div>`;
+        }
+
+        /* ── RENDER SUBJECTS ── */
+        function render() {
+            const list = document.getElementById('subjList');
+            if (subjects.length === 0) {
+                list.innerHTML = '<div class="empty"><span>📭</span>No subjects yet. Tap <b>+ Add</b> or <b>🗂 Preset</b>.</div>';
+                return;
+            }
+            const uni = currentLevel === 'university';
+            const tpl = colTemplate();
+            list.innerHTML = '';
+            subjects.forEach((s, i) => {
+                const row = document.createElement('div');
+                row.className = 'subj-row';
+                row.style.gridTemplateColumns = tpl;
+                row.innerHTML = `
+      <input class="sn-inp" value="${s.n}" placeholder="Subject name" oninput="subjects[${i}].n=this.value">
+      <input class="sn-num" type="number" min="0" value="${s.m}" oninput="subjects[${i}].m=+this.value">
+      <input class="sn-num" type="number" min="1" value="${s.f}" oninput="subjects[${i}].f=+this.value">
+      ${uni ? `<input class="cr-inp" type="number" min="1" max="6" value="${s.c || 3}" oninput="subjects[${i}].c=+this.value">` : ''}
+      <button class="rm-btn" onclick="removeSubj(${i})">−</button>`;
+                list.appendChild(row);
+            });
+        }
+
+        function addSubject() {
+            const uni = currentLevel === 'university';
+            subjects.push({ n: `Subject ${subjects.length + 1}`, m: 60, f: 100, c: 3 });
+            render();
+        }
+        function removeSubj(i) { subjects.splice(i, 1); render(); }
+        function loadPreset() { subjects = JSON.parse(JSON.stringify(LEVELS[currentLevel].preset)); render(); }
+
+        /* ── CUSTOM SCALE EDITOR ── */
+        function renderCustomScale() {
+            const body = document.getElementById('customScaleBody');
+            body.innerHTML = customScale.map((row, i) => `
+    <div class="custom-scale-row">
+      <div class="cs-label" style="color:${GRADE_COLORS[row.grade]?.c || 'var(--txt)'}">${row.grade}</div>
+      <div class="cs-range">${row.minPct}% – ${i === 0 ? '100' : (customScale[i - 1].minPct - 1)}%</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:11px;color:var(--txt3)">Min%</span>
+        <input class="cs-num" type="number" min="0" max="100" value="${row.minPct}"
+               oninput="customScale[${i}].minPct=+this.value;renderCustomScale()" ${i === customScale.length - 1 ? 'disabled' : ''}>
+        <span style="font-size:11px;color:var(--txt3)">GP</span>
+        <input class="cs-num" type="number" min="0" max="4" step="0.1" value="${row.gp}"
+               oninput="customScale[${i}].gp=+this.value">
+      </div>
+    </div>`).join('');
+        }
+
+        /* ── GRADE SCALE REFERENCE ── */
+        function renderScaleRef() {
+            const scale = getScale();
+            const grid = document.getElementById('gradeScaleGrid');
+            const cols = Math.min(scale.length, 7);
+            grid.style.gridTemplateColumns = `repeat(${cols},1fr)`;
+            document.getElementById('scaleTitle').textContent =
+                currentLevel === 'university' ? 'University 4.0 Scale' :
+                    currentLevel === 'custom' ? 'Custom Scale' : 'Bangladesh 5.0 Grading Scale';
+            grid.innerHTML = scale.map((s, i) => {
+                const maxPct = i === 0 ? 100 : (scale[i - 1].minPct - 1);
+                const col = GRADE_COLORS[s.grade]?.c || 'var(--txt)';
+                return `<div class="gsi">
+      <div class="gsi-l" style="color:${col}">${s.grade}</div>
+      <div class="gsi-r">${s.minPct}–${maxPct}%</div>
+      <div class="gsi-g">${s.gp.toFixed(2)}</div>
+    </div>`;
+            }).join('');
+        }
+
+        function getScale() {
+            if (currentLevel === 'university') return UNI4;
+            if (currentLevel === 'custom') return customScale;
+            return BD5;
+        }
+        function getGradeInfo(pct) {
+            const scale = getScale();
+            for (const s of scale) { if (pct >= s.minPct) return s; }
+            return scale[scale.length - 1];
+        }
+
+        /* ── CALCULATE ── */
+        function calculateGrades() {
+            if (subjects.length === 0) { alert('Please add at least one subject.'); return; }
+
+            const name = document.getElementById('sName').value.trim() || 'Student';
+            const roll = document.getElementById('sRoll').value.trim() || 'N/A';
+            const uni = currentLevel === 'university';
+
+            let totalObt = 0, totalFull = 0, totalWt = 0, totalCr = 0, failed = false;
+            const evaled = subjects.map(s => {
+                const full = Math.max(1, s.f || 100);
+                const marks = Math.max(0, Math.min(full, s.m || 0));
+                const cr = uni ? Math.max(1, s.c || 3) : 1;
+                const pct = (marks / full) * 100;
+                const info = getGradeInfo(pct);
+                if (info.gp === 0) failed = true;
+                totalObt += marks;
+                totalFull += full;
+                totalWt += info.gp * cr;
+                totalCr += cr;
+                return { name: s.n, marks, full, pct, gp: info.gp, grade: info.grade, cr };
+            });
+
+            const cgpa = failed ? 0 : (uni ? totalWt / totalCr : totalWt / evaled.length);
+            const scale = getScale();
+            let fg = scale[scale.length - 1].grade;
+            if (!failed) { for (const s of scale) { if (cgpa >= s.gp - 0.001) { fg = s.grade; break; } } }
+
+            /* UI */
+            document.getElementById('resMeta').textContent = `${name} · Roll: ${roll}`;
+            document.getElementById('resStatus').innerHTML = failed
+                ? '⚠️ Failed — Failed in one or more subjects'
+                : '✅ Passed Successfully!';
+            document.getElementById('rTotal').textContent = `${totalObt}/${totalFull}`;
+            document.getElementById('rGpa').textContent = cgpa.toFixed(2);
+            document.getElementById('rGrade').textContent = fg;
+
+            /* Table header */
+            document.getElementById('breakHd').innerHTML = `<tr>
+    <th>Subject</th><th>Marks</th><th>Full</th><th>%</th>
+    ${uni ? '<th>Credits</th>' : ''}
+    <th>Grade</th><th>${uni ? 'Wt. GP' : 'GP'}</th></tr>`;
+
+            /* Table body */
+            const tb = document.getElementById('breakBd');
+            tb.innerHTML = '';
+            evaled.forEach(it => {
+                const cl = GRADE_COLORS[it.grade] || GRADE_COLORS['F'];
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+      <td style="font-weight:600">${it.name}</td>
+      <td style="font-family:monospace;font-weight:700">${it.marks}</td>
+      <td style="font-family:monospace;color:var(--txt2)">${it.full}</td>
+      <td style="font-family:monospace;color:var(--txt2)">${it.pct.toFixed(1)}%</td>
+      ${uni ? `<td style="font-family:monospace;color:var(--acc);text-align:center">${it.cr}</td>` : ''}
+      <td><span class="gbadge" style="background:${cl.bg};color:${cl.c}">${it.grade}</span></td>
+      <td style="font-family:monospace;font-weight:700">${(uni ? it.gp * it.cr : it.gp).toFixed(2)}</td>`;
+                tb.appendChild(tr);
+            });
+
+            /* Show */
+            const sec = document.getElementById('resultsSection');
+            sec.className = '';
+            void sec.offsetWidth;
+            sec.classList.add('show');
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        /* ── DRAWER FUNCTIONS ── */
+        function openDrawer() {
+            document.getElementById('drawer').classList.add('open');
+            document.getElementById('drawerOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeDrawer() {
+            document.getElementById('drawer').classList.remove('open');
+            document.getElementById('drawerOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function setDrawerActive(id) {
+            document.querySelectorAll('.drawer-item').forEach(i => i.classList.remove('active'));
+            const el = document.getElementById('di-' + id);
+            if (el) el.classList.add('active');
+        }
+
+    </script>
+
+
+    <!-- ═══════════════════ DRAWER OVERLAY ═══════════════════ -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+    <!-- ═══════════════════ DRAWER ═══════════════════ -->
+    <div class="drawer" id="drawer">
+
+        <!-- Header -->
+        <div class="drawer-hdr" id="drawerHdr">
+            <button class="drawer-close" onclick="closeDrawer()">×</button>
+            <div class="drawer-app-icon">🎓</div>
+            <div class="drawer-app-name">GradeCalc</div>
+            <div class="drawer-app-sub">Bangladesh Grading System</div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="drawer-nav">
+            <div class="drawer-section-lbl">Navigation</div>
+
+            <button class="drawer-item active" id="di-home" onclick="goHome();closeDrawer()">
+                <div class="di-icon" style="background:rgba(99,102,241,.18)">🏠</div>
+                <div class="di-text">
+                    <div class="di-lbl">Home</div>
+                    <div class="di-sub">Education level selection</div>
+                </div>
+            </button>
+
+            <div class="drawer-section-lbl">Calculators</div>
+
+            <button class="drawer-item" id="di-primary" onclick="openCalc('primary');closeDrawer()">
+                <div class="di-icon" style="background:rgba(255,159,10,.18)">🎒</div>
+                <div class="di-text">
+                    <div class="di-lbl">Primary School</div>
+                    <div class="di-sub">Class 1 – 5</div>
+                </div>
+                <div class="di-badge">5.0 GPA</div>
+            </button>
+
+            <button class="drawer-item" id="di-high" onclick="openCalc('high');closeDrawer()">
+                <div class="di-icon" style="background:rgba(48,209,88,.18)">📚</div>
+                <div class="di-text">
+                    <div class="di-lbl">High School</div>
+                    <div class="di-sub">Class 6 – 10 (SSC)</div>
+                </div>
+                <div class="di-badge">5.0 GPA</div>
+            </button>
+
+            <button class="drawer-item" id="di-college" onclick="openCalc('college');closeDrawer()">
+                <div class="di-icon" style="background:rgba(50,210,245,.18)">🏫</div>
+                <div class="di-text">
+                    <div class="di-lbl">College (HSC)</div>
+                    <div class="di-sub">Class 11 – 12</div>
+                </div>
+                <div class="di-badge">5.0 GPA</div>
+            </button>
+
+            <button class="drawer-item" id="di-university" onclick="openCalc('university');closeDrawer()">
+                <div class="di-icon" style="background:rgba(191,90,242,.18)">🏛️</div>
+                <div class="di-text">
+                    <div class="di-lbl">University</div>
+                    <div class="di-sub">Undergrad / Masters</div>
+                </div>
+                <div class="di-badge">CGPA 4.0</div>
+            </button>
+
+            <button class="drawer-item" id="di-custom" onclick="openCalc('custom');closeDrawer()">
+                <div class="di-icon" style="background:rgba(var(--acc-rgb),.18)">⚙️</div>
+                <div class="di-text">
+                    <div class="di-lbl">Custom</div>
+                    <div class="di-sub">Your own grading scale</div>
+                </div>
+            </button>
+        </div>
+
+        <!-- Theme Footer -->
+        <div class="drawer-footer">
+            <div class="drawer-footer-lbl">Color Theme</div>
+            <div class="drawer-theme-row">
+                <div class="dth-dot" data-t="dark" onclick="setTheme('dark')"></div>
+                <div class="dth-dot" data-t="purple" onclick="setTheme('purple')"></div>
+                <div class="dth-dot" data-t="ocean" onclick="setTheme('ocean')"></div>
+                <div class="dth-dot" data-t="sunset" onclick="setTheme('sunset')"></div>
+                <div class="dth-dot" data-t="forest" onclick="setTheme('forest')"></div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,248 @@
+/* ============================================================
+   styles.css — Premium Multi-Theme Grade Calculator UI
+   Themes: dark | purple | ocean | sunset | forest
+   ============================================================ */
+
+/* ── Google Font already imported in HTML ── */
+
+/* ── CSS Variables (default = dark theme) ── */
+:root,
+[data-theme="dark"] {
+  --bg-body:        hsl(222, 47%, 6%);
+  --bg-card:        hsl(222, 40%, 10%);
+  --bg-card-inner:  hsl(222, 40%, 8%);
+  --bg-row:         hsl(222, 40%, 12%);
+  --border:         hsl(222, 30%, 18%);
+  --text-primary:   hsl(0, 0%, 96%);
+  --text-muted:     hsl(220, 15%, 55%);
+  --accent-1:       hsl(245, 75%, 62%);   /* indigo */
+  --accent-2:       hsl(310, 60%, 55%);   /* pink */
+  --accent-glow:    rgba(99, 102, 241, 0.18);
+  --header-from:    hsl(245, 75%, 45%);
+  --header-via:     hsl(280, 65%, 45%);
+  --header-to:      hsl(320, 70%, 45%);
+  --scrollbar:      rgba(99, 102, 241, 0.4);
+  --btn-bg:         hsl(222, 30%, 18%);
+  --btn-text:       hsl(0, 0%, 90%);
+}
+
+[data-theme="purple"] {
+  --bg-body:        hsl(270, 30%, 8%);
+  --bg-card:        hsl(270, 25%, 13%);
+  --bg-card-inner:  hsl(270, 25%, 10%);
+  --bg-row:         hsl(270, 25%, 15%);
+  --border:         hsl(270, 25%, 22%);
+  --text-primary:   hsl(280, 80%, 97%);
+  --text-muted:     hsl(280, 20%, 60%);
+  --accent-1:       hsl(280, 85%, 68%);
+  --accent-2:       hsl(310, 75%, 65%);
+  --accent-glow:    rgba(180, 80, 255, 0.18);
+  --header-from:    hsl(270, 80%, 45%);
+  --header-via:     hsl(290, 80%, 45%);
+  --header-to:      hsl(320, 80%, 50%);
+  --scrollbar:      rgba(180, 80, 255, 0.5);
+  --btn-bg:         hsl(270, 30%, 20%);
+  --btn-text:       hsl(280, 80%, 92%);
+}
+
+[data-theme="ocean"] {
+  --bg-body:        hsl(210, 50%, 6%);
+  --bg-card:        hsl(210, 45%, 11%);
+  --bg-card-inner:  hsl(210, 45%, 8%);
+  --bg-row:         hsl(210, 45%, 13%);
+  --border:         hsl(210, 40%, 20%);
+  --text-primary:   hsl(190, 80%, 97%);
+  --text-muted:     hsl(200, 20%, 58%);
+  --accent-1:       hsl(195, 90%, 55%);
+  --accent-2:       hsl(160, 70%, 50%);
+  --accent-glow:    rgba(0, 200, 230, 0.18);
+  --header-from:    hsl(195, 90%, 35%);
+  --header-via:     hsl(210, 85%, 40%);
+  --header-to:      hsl(160, 70%, 38%);
+  --scrollbar:      rgba(0, 200, 230, 0.5);
+  --btn-bg:         hsl(210, 40%, 18%);
+  --btn-text:       hsl(190, 80%, 90%);
+}
+
+[data-theme="sunset"] {
+  --bg-body:        hsl(20, 35%, 6%);
+  --bg-card:        hsl(20, 30%, 11%);
+  --bg-card-inner:  hsl(20, 30%, 8%);
+  --bg-row:         hsl(20, 30%, 13%);
+  --border:         hsl(25, 30%, 20%);
+  --text-primary:   hsl(35, 80%, 97%);
+  --text-muted:     hsl(30, 20%, 58%);
+  --accent-1:       hsl(28, 95%, 58%);
+  --accent-2:       hsl(350, 80%, 58%);
+  --accent-glow:    rgba(255, 140, 0, 0.18);
+  --header-from:    hsl(10, 85%, 50%);
+  --header-via:     hsl(28, 90%, 50%);
+  --header-to:      hsl(48, 90%, 50%);
+  --scrollbar:      rgba(255, 140, 0, 0.5);
+  --btn-bg:         hsl(20, 30%, 18%);
+  --btn-text:       hsl(35, 80%, 90%);
+}
+
+[data-theme="forest"] {
+  --bg-body:        hsl(150, 30%, 6%);
+  --bg-card:        hsl(150, 25%, 11%);
+  --bg-card-inner:  hsl(150, 25%, 8%);
+  --bg-row:         hsl(150, 25%, 13%);
+  --border:         hsl(150, 25%, 18%);
+  --text-primary:   hsl(130, 60%, 97%);
+  --text-muted:     hsl(140, 15%, 58%);
+  --accent-1:       hsl(142, 70%, 48%);
+  --accent-2:       hsl(90, 65%, 45%);
+  --accent-glow:    rgba(34, 197, 94, 0.18);
+  --header-from:    hsl(142, 60%, 30%);
+  --header-via:     hsl(160, 65%, 32%);
+  --header-to:      hsl(90, 55%, 35%);
+  --scrollbar:      rgba(34, 197, 94, 0.5);
+  --btn-bg:         hsl(150, 25%, 17%);
+  --btn-text:       hsl(130, 60%, 90%);
+}
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-body);
+  background-image: radial-gradient(ellipse at top, color-mix(in srgb, var(--accent-1) 12%, transparent), transparent 60%);
+  color: var(--text-primary);
+  margin: 0;
+  min-height: 100vh;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ── Smooth theme transition on all key elements ── */
+div, input, button, table, th, td, pre, span, p, h1, h2, h3, h4, label, a {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-card-inner); border-radius: 8px; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-1); }
+
+/* ── Header gradient — driven by theme vars ── */
+.header-gradient {
+  background: linear-gradient(135deg, var(--header-from), var(--header-via), var(--header-to)) !important;
+  transition: background 0.5s ease;
+}
+
+/* ── Main card ── */
+.main-card {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+
+/* ── Inner sections ── */
+.inner-section {
+  background-color: var(--bg-card-inner) !important;
+  border-color: var(--border) !important;
+}
+
+/* ── Subject row ── */
+.subject-row {
+  background-color: var(--bg-row) !important;
+  border-color: var(--border) !important;
+}
+.subject-row:hover { border-color: var(--accent-1) !important; }
+
+/* ── Input fields ── */
+.themed-input {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border) !important;
+  color: var(--text-primary) !important;
+}
+.themed-input:focus {
+  border-color: var(--accent-1) !important;
+  box-shadow: 0 0 0 3px var(--accent-glow) !important;
+  outline: none;
+}
+.themed-input::placeholder { color: var(--text-muted) !important; }
+
+/* ── Add Subject button ── */
+.btn-add {
+  background: var(--accent-1) !important;
+  box-shadow: 0 4px 14px var(--accent-glow) !important;
+}
+.btn-add:hover { filter: brightness(1.15); }
+
+/* ── Calculate button ── */
+.btn-calculate {
+  background: linear-gradient(135deg, var(--header-from), var(--header-to)) !important;
+  box-shadow: 0 6px 20px var(--accent-glow) !important;
+}
+.btn-calculate:hover { filter: brightness(1.15); }
+
+/* ── Theme toggle button ── */
+#themeToggle {
+  background: var(--btn-bg) !important;
+  color: var(--btn-text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.15s, box-shadow 0.3s;
+  white-space: nowrap;
+}
+#themeToggle:hover {
+  background: var(--accent-1) !important;
+  color: #fff !important;
+  box-shadow: 0 0 16px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+/* ── Table ── */
+.table-wrapper {
+  background-color: var(--bg-card-inner) !important;
+  border-color: var(--border) !important;
+}
+.result-table thead tr {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+.result-table thead th { color: var(--text-muted) !important; }
+.result-table tbody tr { border-color: var(--bg-body) !important; }
+.result-table tbody tr:hover { background-color: var(--bg-row) !important; }
+
+/* ── Result card ── */
+.result-card {
+  background: linear-gradient(135deg, var(--bg-card-inner), var(--bg-card)) !important;
+  border-color: var(--border) !important;
+}
+
+/* ── Grade scale cards ── */
+.grade-scale-card {
+  background-color: var(--bg-card-inner) !important;
+  border-color: var(--border) !important;
+}
+
+/* ── Grade scale wrapper ── */
+.grade-scale-wrapper {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+
+/* ── Stats mini-cards ── */
+.stats-card {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border) !important;
+}
+
+/* ── Pulse dot ── */
+.accent-dot {
+  background-color: var(--accent-2) !important;
+}
+
+/* ── Micro-animation: fade-in on result ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
